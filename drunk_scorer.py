@@ -105,14 +105,12 @@ def _calc_speaking_speed(items: list) -> dict:
 
     # 早口言葉の理想的な速度: 3〜6文字/秒
     # 遅すぎ(< 2) → 減点、速すぎ(> 8) → 少し減点、適度(3〜6) → 満点
-    if 3 <= chars_per_sec:
+    if 3 <= chars_per_sec < 6:
         speed_score = 100
     elif 2 <= chars_per_sec < 3:
         speed_score = 70
-    elif chars_per_sec < 2:
-        speed_score = 40
     else:
-        speed_score = 60
+        speed_score = 40
 
     return {
         "duration": round(duration, 2),
