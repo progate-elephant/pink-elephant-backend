@@ -1,0 +1,38 @@
+{
+  "results": {
+    "transcripts": [
+      {
+        "transcript": "なまむぎ なまごめ なまおまご"
+      }
+    ],
+    "items": [
+      {
+        "type": "pronunciation",
+        "alternatives": [
+          {
+            "confidence": "0.98",
+            "content": "なまむぎ"
+          }
+        ]
+      },
+      {
+        "type": "pronunciation",
+        "alternatives": [
+          {
+            "confidence": "0.85",
+            "content": "なまごめ"
+          }
+        ]
+      },
+      {
+        "type": "pronunciation",
+        "alternatives": [
+          {
+            "confidence": "0.45",
+            "content": "なまおまご"
+          }
+        ]
+      }
+    ]
+  }
+}

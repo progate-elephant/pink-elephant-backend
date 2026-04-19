@@ -1,0 +1,48 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Pink Elephant - Tongue Twister Analyze API
+
+Parameters:
+  S3BucketName:
+    Type: String
+    Description: S3 bucket name for audio uploads
+
+Globals:
+  Function:
+    Timeout: 120
+    MemorySize: 256
+    Runtime: python3.12
+
+Resources:
+  AnalyzeFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      BuildMethod: python-uv
+    Properties:
+      Handler: main.handler
+      CodeUri: .
+      Environment:
+        Variables:
+          AWS_S3_BUCKET_NAME: !Ref S3BucketName
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref S3BucketName
+        - Statement:
+            - Effect: Allow
+              Action:
+                - transcribe:StartTranscriptionJob
+                - transcribe:GetTranscriptionJob
+                - transcribe:CreateVocabulary
+                - transcribe:GetVocabulary
+              Resource: "*"
+      Events:
+        AnalyzeApi:
+          Type: HttpApi
+          Properties:
+            Path: /api/analyze
+            Method: POST
+
+Outputs:
+  ApiUrl:
+    Description: API Gateway endpoint URL
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
